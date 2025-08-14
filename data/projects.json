@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "name": "E-Commerce Platform",
+    "description": "A full-stack e-commerce solution with user authentication, product management, and payment processing.",
+    "technologies": ["React", "Node.js", "MongoDB", "Stripe"],
+    "status": "Completed",
+    "github_url": "https://github.com/user/ecommerce-platform",
+    "demo_url": "https://demo-ecommerce.com",
+    "image": "ecommerce.jpg"
+  },
+  {
+    "id": 2,
+    "name": "AI Chatbot Assistant",
+    "description": "An intelligent chatbot powered by natural language processing for customer support automation.",
+    "technologies": ["Python", "TensorFlow", "FastAPI", "PostgreSQL"],
+    "status": "In Progress",
+    "github_url": "https://github.com/user/ai-chatbot",
+    "demo_url": "https://chatbot-demo.com",
+    "image": "chatbot.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Task Management App",
+    "description": "A collaborative task management application with real-time updates and team collaboration features.",
+    "technologies": ["Vue.js", "Firebase", "Vuex", "Vuetify"],
+    "status": "Completed",
+    "github_url": "https://github.com/user/task-manager",
+    "demo_url": "https://task-app-demo.com",
+    "image": "task-manager.jpg"
+  },
+  {
+    "id": 4,
+    "name": "Weather Dashboard",
+    "description": "A responsive weather application with location-based forecasts and interactive maps.",
+    "technologies": ["JavaScript", "OpenWeather API", "Chart.js", "Bootstrap"],
+    "status": "Completed",
+    "github_url": "https://github.com/user/weather-dashboard",
+    "demo_url": "https://weather-demo.com",
+    "image": "weather.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Portfolio Website",
+    "description": "A modern, responsive portfolio website with smooth animations and contact form integration.",
+    "technologies": ["HTML5", "CSS3", "JavaScript", "GSAP"],
+    "status": "Completed",
+    "github_url": "https://github.com/user/portfolio",
+    "demo_url": "https://portfolio-demo.com",
+    "image": "portfolio.jpg"
+  },
+  {
+    "id": 6,
+    "name": "Social Media Dashboard",
+    "description": "A comprehensive dashboard for managing multiple social media accounts with analytics and scheduling.",
+    "technologies": ["React", "Node.js", "MongoDB", "Chart.js", "Socket.io"],
+    "status": "Completed",
+    "github_url": "https://github.com/user/social-dashboard",
+    "demo_url": "https://social-dashboard-demo.com",
+    "image": "social-dashboard.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Recipe Management App",
+    "description": "A mobile-first recipe application with ingredient tracking, meal planning, and nutritional information.",
+    "technologies": ["React Native", "Firebase", "Redux", "Nutrition API"],
+    "status": "In Progress",
+    "github_url": "https://github.com/user/recipe-app",
+    "demo_url": "https://recipe-app-demo.com",
+    "image": "recipe-app.jpg"
+  },
+  {
+    "id": 8,
+    "name": "Real-time Chat Application",
+    "description": "A real-time messaging application with file sharing, video calls, and group chat functionality.",
+    "technologies": ["Vue.js", "Socket.io", "WebRTC", "Express.js", "PostgreSQL"],
+    "status": "Completed",
+    "github_url": "https://github.com/user/chat-app",
+    "demo_url": "https://chat-app-demo.com",
+    "image": "chat-app.jpg"
+  },
+  {
+    "id": 9,
+    "name": "Fitness Tracking Platform",
+    "description": "A comprehensive fitness tracking platform with workout plans, progress monitoring, and community features.",
+    "technologies": ["Angular", "Spring Boot", "MySQL", "Redis", "Docker"],
+    "status": "In Progress",
+    "github_url": "https://github.com/user/fitness-tracker",
+    "demo_url": "https://fitness-tracker-demo.com",
+    "image": "fitness-tracker.jpg"
+  },
+  {
+    "id": 10,
+    "name": "E-learning Platform",
+    "description": "An online learning platform with video courses, quizzes, certificates, and student progress tracking.",
+    "technologies": ["Next.js", "Django", "PostgreSQL", "AWS S3", "Stripe"],
+    "status": "Completed",
+    "github_url": "https://github.com/user/elearning-platform",
+    "demo_url": "https://elearning-demo.com",
+    "image": "elearning.jpg"
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "title": "The Future of Artificial Intelligence",
+    "author": "Dr. Sarah Chen",
+    "date": "2024-01-15",
+    "category": "Technology",
+    "summary": "An exploration of emerging AI technologies and their potential impact on society.",
+    "read_time": "8 min"
+  },
+  {
+    "id": 2,
+    "title": "Sustainable Energy Solutions",
+    "author": "Michael Rodriguez",
+    "date": "2024-01-10",
+    "category": "Environment",
+    "summary": "Innovative approaches to renewable energy and their implementation challenges.",
+    "read_time": "12 min"
+  },
+  {
+    "id": 3,
+    "title": "The Psychology of Decision Making",
+    "author": "Prof. Emily Watson",
+    "date": "2024-01-08",
+    "category": "Psychology",
+    "summary": "How cognitive biases influence our everyday choices and how to overcome them.",
+    "read_time": "10 min"
+  },
+  {
+    "id": 4,
+    "title": "Modern Web Development Trends",
+    "author": "Alex Thompson",
+    "date": "2024-01-05",
+    "category": "Programming",
+    "summary": "Latest frameworks, tools, and methodologies shaping the future of web development.",
+    "read_time": "15 min"
+  },
+  {
+    "id": 5,
+    "title": "The Art of Mindful Leadership",
+    "author": "Lisa Park",
+    "date": "2024-01-03",
+    "category": "Business",
+    "summary": "How mindfulness practices can enhance leadership effectiveness and team performance.",
+    "read_time": "6 min"
+  },
+  {
+    "id": 6,
+    "title": "Blockchain Technology Explained",
+    "author": "Dr. Robert Chen",
+    "date": "2023-12-28",
+    "category": "Technology",
+    "summary": "A comprehensive guide to understanding blockchain technology and its applications beyond cryptocurrency.",
+    "read_time": "12 min"
+  },
+  {
+    "id": 7,
+    "title": "The Future of Remote Work",
+    "author": "Sarah Johnson",
+    "date": "2023-12-25",
+    "category": "Business",
+    "summary": "Exploring the long-term implications of remote work on productivity, culture, and work-life balance.",
+    "read_time": "10 min"
+  },
+  {
+    "id": 8,
+    "title": "Machine Learning in Healthcare",
+    "author": "Dr. Michael Brown",
+    "date": "2023-12-20",
+    "category": "Technology",
+    "summary": "How AI and machine learning are revolutionizing healthcare diagnosis and treatment.",
+    "read_time": "15 min"
+  },
+  {
+    "id": 9,
+    "title": "Climate Change Solutions",
+    "author": "Emma Wilson",
+    "date": "2023-12-15",
+    "category": "Environment",
+    "summary": "Innovative approaches to combating climate change through technology and policy.",
+    "read_time": "14 min"
+  },
+  {
+    "id": 10,
+    "title": "Digital Marketing Trends 2024",
+    "author": "Alex Rodriguez",
+    "date": "2023-12-10",
+    "category": "Business",
+    "summary": "The latest trends in digital marketing and how businesses can adapt to changing consumer behavior.",
+    "read_time": "8 min"
+  }
+]
