@@ -1,0 +1,110 @@
+<style>
+  .chatbot-fab {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .2s ease, box-shadow .2s ease;
+    z-index: 1000;
+  }
+  .chatbot-fab:hover { transform: translateY(-2px); box-shadow: 0 14px 28px rgba(0,0,0,0.25); }
+
+  .chatbot-panel {
+    position: fixed;
+    right: 24px;
+    bottom: 92px;
+    width: 360px;
+    max-width: calc(100% - 32px);
+    background: rgba(255,255,255,0.98);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    box-shadow: 0 24px 48px rgba(0,0,0,0.2);
+    overflow: hidden;
+    display: none;
+    z-index: 1000;
+  }
+  .chatbot-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+  }
+  .chatbot-title { font-weight: 600; }
+  .chatbot-close {
+    background: transparent; border: none; color: #fff; font-size: 20px; cursor: pointer;
+  }
+  .chatbot-body { padding: 16px; }
+  .chatbot-textarea {
+    width: 100%;
+    min-height: 110px;
+    resize: vertical;
+    border: 2px solid #e1e5e9;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font: inherit;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .chatbot-textarea:focus { outline: none; border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,.15); }
+  .chatbot-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+  .chatbot-btn {
+    border: none; cursor: pointer; padding: 10px 14px; border-radius: 10px; font-weight: 600;
+  }
+  .chatbot-btn-cancel { background: #f1f3f5; color: #333; }
+  .chatbot-btn-submit { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; }
+  @media (max-width: 480px){ .chatbot-panel { right: 16px; left: 16px; width: auto; } }
+</style>
+
+<button id="chatbotToggle" class="chatbot-fab" aria-label="Open navigator">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M4 4h16v12H7l-3 3V4z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<div id="chatbotPanel" class="chatbot-panel" role="dialog" aria-modal="true" aria-labelledby="chatbotTitle">
+  <div class="chatbot-header">
+    <div id="chatbotTitle" class="chatbot-title">Ask Navigator</div>
+    <button type="button" id="chatbotClose" class="chatbot-close" aria-label="Close">×</button>
+  </div>
+  <div class="chatbot-body">
+    <form method="POST" action="/">
+      <textarea name="text" class="chatbot-textarea" placeholder="e.g., Show me the projects tab" required></textarea>
+      <div class="chatbot-actions">
+        <button type="button" class="chatbot-btn chatbot-btn-cancel" id="chatbotCancel">Cancel</button>
+        <button type="submit" class="chatbot-btn chatbot-btn-submit">Go</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  (function(){
+    const toggle = document.getElementById('chatbotToggle');
+    const panel = document.getElementById('chatbotPanel');
+    const closeBtn = document.getElementById('chatbotClose');
+    const cancelBtn = document.getElementById('chatbotCancel');
+
+    function openPanel(){ panel.style.display = 'block'; }
+    function closePanel(){ panel.style.display = 'none'; }
+
+    toggle.addEventListener('click', function(){
+      if(panel.style.display === 'block') { closePanel(); } else { openPanel(); }
+    });
+    closeBtn.addEventListener('click', closePanel);
+    cancelBtn.addEventListener('click', closePanel);
+
+    // Close on escape
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closePanel(); });
+  })();
+</script>
