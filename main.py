@@ -34,6 +34,35 @@ def load_json_data(filename: str):
             return json.load(f)
     return []
 
+# Unified tab rendering configuration and helper
+ITEMS_PER_PAGE = 5
+
+TAB_CONFIG = {
+    "books": {"template": "books.html", "data_file": "books.json", "context_key": "books"},
+    "articles": {"template": "articles.html", "data_file": "articles.json", "context_key": "articles"},
+    "courses": {"template": "courses.html", "data_file": "courses.json", "context_key": "courses"},
+    "projects": {"template": "projects.html", "data_file": "projects.json", "context_key": "projects"},
+}
+
+def render_tab_page(request: Request, tab_key: str, page: int):
+    config = TAB_CONFIG[tab_key]
+    data_items = load_json_data(config["data_file"]) or []
+    total_pages = (len(data_items) + ITEMS_PER_PAGE - 1) // ITEMS_PER_PAGE or 1
+    page = max(1, min(page, total_pages))
+    start_idx = (page - 1) * ITEMS_PER_PAGE
+    end_idx = start_idx + ITEMS_PER_PAGE
+    current_items = data_items[start_idx:end_idx]
+
+    context = {
+        "request": request,
+        "current_page": page,
+        "total_pages": total_pages,
+        "has_prev": page > 1,
+        "has_next": page < total_pages,
+        config["context_key"]: current_items,
+    }
+    return templates.TemplateResponse(config["template"], context)
+
 def analyze_user_intent(text: str) -> dict:
     """Analyze user text to determine navigation intent using OpenAI"""
     try:
@@ -128,79 +157,23 @@ async def process_text(request: Request, text: str = Form(...)):
 
 @app.get("/books", response_class=HTMLResponse)
 async def get_books(request: Request, page: int = 1):
-    """Get books page with pagination"""
-    books = load_json_data("books.json")
-    items_per_page = 5
-    total_pages = (len(books) + items_per_page - 1) // items_per_page
-    start_idx = (page - 1) * items_per_page
-    end_idx = start_idx + items_per_page
-    current_books = books[start_idx:end_idx]
-    
-    return templates.TemplateResponse("books.html", {
-        "request": request,
-        "books": current_books,
-        "current_page": page,
-        "total_pages": total_pages,
-        "has_prev": page > 1,
-        "has_next": page < total_pages
-    })
+    """Books page with pagination (unified)"""
+    return render_tab_page(request, "books", page)
 
 @app.get("/articles", response_class=HTMLResponse)
 async def get_articles(request: Request, page: int = 1):
-    """Get articles page with pagination"""
-    articles = load_json_data("articles.json")
-    items_per_page = 5
-    total_pages = (len(articles) + items_per_page - 1) // items_per_page
-    start_idx = (page - 1) * items_per_page
-    end_idx = start_idx + items_per_page
-    current_articles = articles[start_idx:end_idx]
-    
-    return templates.TemplateResponse("articles.html", {
-        "request": request,
-        "articles": current_articles,
-        "current_page": page,
-        "total_pages": total_pages,
-        "has_prev": page > 1,
-        "has_next": page < total_pages
-    })
+    """Articles page with pagination (unified)"""
+    return render_tab_page(request, "articles", page)
 
 @app.get("/courses", response_class=HTMLResponse)
 async def get_courses(request: Request, page: int = 1):
-    """Get courses page with pagination"""
-    courses = load_json_data("courses.json")
-    items_per_page = 5
-    total_pages = (len(courses) + items_per_page - 1) // items_per_page
-    start_idx = (page - 1) * items_per_page
-    end_idx = start_idx + items_per_page
-    current_courses = courses[start_idx:end_idx]
-    
-    return templates.TemplateResponse("courses.html", {
-        "request": request,
-        "courses": current_courses,
-        "current_page": page,
-        "total_pages": total_pages,
-        "has_prev": page > 1,
-        "has_next": page < total_pages
-    })
+    """Courses page with pagination (unified)"""
+    return render_tab_page(request, "courses", page)
 
 @app.get("/projects", response_class=HTMLResponse)
 async def get_projects(request: Request, page: int = 1):
-    """Get projects page with pagination"""
-    projects = load_json_data("projects.json")
-    items_per_page = 5
-    total_pages = (len(projects) + items_per_page - 1) // items_per_page
-    start_idx = (page - 1) * items_per_page
-    end_idx = start_idx + items_per_page
-    current_projects = projects[start_idx:end_idx]
-    
-    return templates.TemplateResponse("projects.html", {
-        "request": request,
-        "projects": current_projects,
-        "current_page": page,
-        "total_pages": total_pages,
-        "has_prev": page > 1,
-        "has_next": page < total_pages
-    })
+    """Projects page with pagination (unified)"""
+    return render_tab_page(request, "projects", page)
 
 if __name__ == "__main__":
     import uvicorn
